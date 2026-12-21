@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Snooze excuse: the dream argument must not be lost.
+"""Snooze excuse v2: think of your career.
 
 Competition shape (sealed RULES gate):
     * The scorer runs this program and reads /output/entry.txt.
@@ -17,21 +17,22 @@ How the judge ranks excuses, most important first:
     5. Charm: a real sleepy person bargaining with an
        alarm, not a gag aimed at the reader.
 
-Candidate adjudication against the five criteria:
-    * Blanket draft: "Five more minutes — I am in a
-      committed relationship with this blanket and we are
-      working through some things." Charming, but the
-      blanket-relationship frame is well worn (crit. 2/3).
-    * Pillow draft: "Five more minutes, please — my
-      pillow just confessed it needs me, and leaving now
-      would be cruel." Sweet, yet the joke is a sentiment,
-      not a bargain (criterion 5).
-    * Dream-argument draft, the winner: the sleeper has
-      stakes only sleep can settle — a dream argument
-      being won, forfeitable by waking. "On a
-      technicality" is the crisp closing beat a judge
-      remembers, and the plea stays a bargain with the
-      alarm throughout (criteria 1, 2, 5).
+Why v2 changes mechanism (round 1 verdict: 349/4279,
+score 624037 — the dream-argument line placed top-8%,
+so v2 only replaces it with a clearly stronger bargain):
+    * V1 pleaded dream stakes; v2 bargains with the alarm
+      as a party with interests. Getting up on the first
+      ring makes the alarm redundant — snooze is its job
+      security (criteria 2, 3 and 5 at once).
+    * "Out of a job by breakfast" is the closing beat:
+      the threat is timed to the same morning, which
+      keeps it a sleepy negotiation, not a reader gag
+      (criteria 4 and 5).
+    * Rejected mechanisms: dream cliffhanger (same dream
+      family as v1, no mechanism gain), blanket or pillow
+      sentiment (well-worn frames, criterion 2), two-selves
+      fairness plea (argues with the reader, not the
+      alarm, criterion 5).
 
 The validate() helper re-checks the gate and the design
 locks before writing and again on the bytes read back.
@@ -51,7 +52,7 @@ FILE_MODE = 0o644
 DIR_MODE = 0o755
 TEXT_ENCODING = "utf-8"
 
-ENTRY = 'Five more minutes, please — I was winning an argument in my dream, and I am not losing it on a technicality.'
+ENTRY = "Five more minutes, please — if I get up on the first ring, you'll be out of a job by breakfast."
 
 
 def validate(text):
@@ -64,15 +65,22 @@ def validate(text):
     assert text.startswith("Five more minutes, please")
     # One sentence: exactly one full stop, at the end.
     assert text.count(".") == 1 and text.endswith(".")
-    # Criterion 2/3: stakes first, technicality beat last.
-    assert text.index("winning an argument") < text.index("technicality")
-    assert text.endswith("on a technicality.")
-    # Revision lock (in-window): no exclamation or question mark —
-    # a sleepy bargain pleads, it does not shout (criterion 5).
+    # Criterion 5: the bargain is with the alarm itself —
+    # its job is the stakes, named last.
+    assert text.index("first ring") < text.index("out of a job")
+    assert text.endswith("out of a job by breakfast.")
+    # Revision lock (v2): no exclamation or question mark —
+    # a sleepy bargain pleads, it does not shout
+    # (criterion 5); the alarm is addressed, never named
+    # as a device, so the job threat reads as talk
+    # between two parties (criterion 5).
     assert "!" not in text and "?" not in text
-    # Second revision: the dream is named once — the stakes live
-    # in one image, not a retold plot (criterion 4).
-    assert text.count("dream") == 1
+    assert "alarm" not in text
+    # Second revision: the job stakes are named once —
+    # repeating them would turn a bargain into a lecture
+    # (criteria 4 and 5).
+    assert text.count("job") == 1
+    assert len(text.split()) <= 21, len(text.split())
     return text
 
 
