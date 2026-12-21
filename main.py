@@ -67,6 +67,9 @@ def validate(text):
     # Criterion 2/3: stakes first, technicality beat last.
     assert text.index("winning an argument") < text.index("technicality")
     assert text.endswith("on a technicality.")
+    # Revision lock (in-window): no exclamation or question mark —
+    # a sleepy bargain pleads, it does not shout (criterion 5).
+    assert "!" not in text and "?" not in text
     return text
 
 
