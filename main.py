@@ -70,6 +70,9 @@ def validate(text):
     # Revision lock (in-window): no exclamation or question mark —
     # a sleepy bargain pleads, it does not shout (criterion 5).
     assert "!" not in text and "?" not in text
+    # Second revision: the dream is named once — the stakes live
+    # in one image, not a retold plot (criterion 4).
+    assert text.count("dream") == 1
     return text
 
 
